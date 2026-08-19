@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/KittiDon/whisperflow-for-indian-english-benchmark/blob/main/CONTRIBUTING.md
+    about: How to add samples, engines, or normalization rules.
+  - name: Methodology
+    url: https://github.com/KittiDon/whisperflow-for-indian-english-benchmark/blob/main/docs/methodology.md
+    about: How WER is computed here, and why it is computed that way.

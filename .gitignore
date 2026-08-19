@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Audio is never committed: corpora carry their own licences, and manifests
+# reference local paths instead. See docs/adding-samples.md.
+data/audio/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+!examples/**/*.wav
+
+# Model weights
+*.pt
+*.bin
+*.onnx
+
+# Transcription cache: reproducible from audio, too large to version
+results/cache/
+examples/**/results/cache/
+
+# OS
+.DS_Store

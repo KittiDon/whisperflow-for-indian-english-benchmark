@@ -1,0 +1,25 @@
+# Fast sanity run: two small models over the first 20 utterances.
+#
+# Use this to check a manifest and a backend are working before committing to a
+# full sweep, which can take hours.
+#
+#   wieb run --config configs/quick.yaml
+
+manifest: ../data/manifests/sample_manifest.jsonl
+output_dir: ../results/quick
+
+models:
+  - engine: faster-whisper
+    model: tiny.en
+    options: { compute_type: int8 }
+  - engine: faster-whisper
+    model: small.en
+    options: { compute_type: int8 }
+
+limit: 20
+
+# Off: intervals are meaningless on a 20-utterance slice.
+bootstrap:
+  enabled: false
+
+seed: 0

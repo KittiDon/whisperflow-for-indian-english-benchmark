@@ -1,0 +1,50 @@
+# Full benchmark: model size sweep on the CTranslate2 runtime.
+#
+# Point `manifest` at your own accent-labelled data first — the path below is
+# the template manifest and contains no audio. See docs/adding-samples.md.
+#
+#   wieb run --config configs/default.yaml
+
+manifest: ../data/manifests/sample_manifest.jsonl
+output_dir: ../results
+
+models:
+  # Size sweep. The interesting question is where accuracy stops improving,
+  # which for accented speech is usually later than for American English.
+  - engine: faster-whisper
+    model: tiny.en
+    options: { compute_type: int8 }
+  - engine: faster-whisper
+    model: base.en
+    options: { compute_type: int8 }
+  - engine: faster-whisper
+    model: small.en
+    options: { compute_type: int8 }
+  - engine: faster-whisper
+    model: medium.en
+    options: { compute_type: int8 }
+  - engine: faster-whisper
+    model: large-v3
+    options: { compute_type: int8 }
+
+  # Same weights, different runtime. Any gap here is quantisation and decoder
+  # implementation, not the model — which is why runtime is reported alongside
+  # the model name everywhere.
+  - engine: openai-whisper
+    model: small.en
+
+normalization:
+  lowercase: true
+  strip_punctuation: true
+  expand_contractions: true
+  expand_numbers: true
+  indian_scale: true
+  normalize_currency: true
+  unify_spelling: true
+  remove_fillers: true
+
+bootstrap:
+  enabled: true
+  iterations: 1000
+
+seed: 0

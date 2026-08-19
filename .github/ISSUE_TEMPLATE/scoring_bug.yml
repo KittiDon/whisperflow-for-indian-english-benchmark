@@ -1,0 +1,59 @@
+name: Scoring bug
+description: A correct transcription is being counted as an error (or vice versa)
+title: "[scoring] "
+labels: ["bug", "normalization"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These are the most valuable bug reports on this project — a scoring bug
+        silently corrupts every number the benchmark produces.
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: The ground-truth transcript, exactly as written in the manifest.
+      placeholder: the fees are two lakh fifty thousand rupees
+    validations:
+      required: true
+
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: What the model produced.
+      placeholder: the fees are Rs. 2,50,000
+    validations:
+      required: true
+
+  - type: input
+    id: observed
+    attributes:
+      label: WER you got
+      placeholder: "100%"
+    validations:
+      required: true
+
+  - type: input
+    id: expected
+    attributes:
+      label: WER you expected
+      placeholder: "0%"
+    validations:
+      required: true
+
+  - type: textarea
+    id: normalized
+    attributes:
+      label: Normalizer output
+      description: |
+        Output of `wieb normalize "<your text>"` for both sides. This usually
+        pinpoints the problem immediately.
+      render: shell
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Accent, language background, or the linguistic phenomenon involved.

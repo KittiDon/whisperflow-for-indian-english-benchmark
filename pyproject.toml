@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wieb"
+description = "Benchmarking Whisper transcription accuracy on Indian-accented English"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Kirtan Bhagat" }]
+keywords = ["whisper", "asr", "speech-recognition", "benchmark", "indian-english", "accent"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dynamic = ["version"]
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+# Backends are optional so the scoring path installs and tests without a
+# multi-gigabyte model stack.
+openai = ["openai-whisper>=20231117"]
+faster = ["faster-whisper>=1.0.0"]
+dev = ["pytest>=7.0", "ruff>=0.5.0"]
+all = ["wieb[openai,faster,dev]"]
+
+[project.scripts]
+wieb = "wieb.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/KittiDon/whisperflow-for-indian-english-benchmark"
+Issues = "https://github.com/KittiDon/whisperflow-for-indian-english-benchmark/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "wieb.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

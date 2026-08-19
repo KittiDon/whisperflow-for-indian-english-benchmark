@@ -1,0 +1,6 @@
+// Template manifest. Replace these lines with your own data; the audio paths
+// below do not exist in this repository. Validate structure without audio:
+//   wieb validate data/manifests/sample_manifest.jsonl --no-audio-check
+{"id": "example-0001", "audio": "../audio/example-0001.wav", "reference": "please send the documents by friday evening", "accent": "tamil", "region": "south", "speaker_id": "spk-001", "duration_s": 3.8, "source": "your_corpus_name", "licence": "CC0-1.0"}
+{"id": "example-0002", "audio": "../audio/example-0002.wav", "reference": "the total comes to two lakh fifty thousand rupees", "accent": "hindi", "region": "north", "speaker_id": "spk-002", "duration_s": 4.2, "source": "your_corpus_name", "licence": "CC0-1.0"}
+{"id": "example-0003", "audio": "../audio/example-0003.wav", "reference": "i will revert back to you after the meeting", "accent": "bengali", "region": "east", "speaker_id": "spk-003", "duration_s": 3.5, "source": "your_corpus_name", "licence": "CC0-1.0"}

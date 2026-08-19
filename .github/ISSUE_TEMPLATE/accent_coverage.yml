@@ -1,0 +1,60 @@
+name: Accent coverage
+description: Offer samples for an accent the benchmark does not cover well
+title: "[accent] "
+labels: ["data", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Coverage is the bottleneck on this project. Please do not attach audio
+        to this issue — describe it here and we will sort out licensing and
+        transfer first.
+
+  - type: input
+    id: accent
+    attributes:
+      label: First language / accent
+      placeholder: odia
+    validations:
+      required: true
+
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      options: [north, south, east, west, central, northeast, mixed]
+    validations:
+      required: true
+
+  - type: input
+    id: volume
+    attributes:
+      label: Roughly how much audio, and how many speakers?
+      placeholder: "~40 minutes, 12 speakers"
+    validations:
+      required: true
+
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: A clip whose licence cannot be named cannot be accepted.
+      placeholder: CC0-1.0 / CC-BY-4.0 / recorded with consent
+    validations:
+      required: true
+
+  - type: dropdown
+    id: transcripts
+    attributes:
+      label: Are verbatim transcripts available?
+      options: ["Yes, verbatim", "Yes, but cleaned up", "No"]
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: Speakers consented to their recordings being used and redistributed for research.
+          required: true

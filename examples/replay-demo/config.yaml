@@ -1,0 +1,31 @@
+# Runnable demo: exercises the full pipeline with no model downloads.
+#
+# The `replay` engine reads each clip's `.hyp.txt` sidecar instead of running
+# recognition, so this config scores a fixed set of transcripts. The numbers it
+# produces describe the fixture, not Whisper — see README for what real runs
+# look like.
+#
+#   wieb run --config examples/replay-demo/config.yaml
+
+manifest: manifest.jsonl
+output_dir: results
+
+models:
+  - engine: replay
+    model: sidecar
+
+normalization:
+  lowercase: true
+  strip_punctuation: true
+  expand_contractions: true
+  expand_numbers: true
+  indian_scale: true
+  normalize_currency: true
+  unify_spelling: true
+  remove_fillers: true
+
+bootstrap:
+  enabled: true
+  iterations: 1000
+
+seed: 0
