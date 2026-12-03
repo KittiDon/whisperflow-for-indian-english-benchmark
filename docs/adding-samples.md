@@ -120,6 +120,17 @@ Indian-accented English, ~9.6 hours across 117 speakers from 65 districts, with
 L1 labels already attached. Purpose-built for exactly this question, which
 makes it the highest-value target for this repository.
 
+The Hugging Face copy (`ai4bharat/Svarah`) is gated: you need to log in and
+accept its terms before the download works.
+
+**[EdAcc](https://groups.inf.ed.ac.uk/edacc/)**. University of Edinburgh,
+CC-BY-SA 4.0, ungated on Hugging Face (`edinburghcstr/edacc`). Conversational
+Zoom speech with linguist-annotated accent and L1 labels. It has only five
+Indian English speakers, but it also has native US and Southern British
+speakers recorded the same way, so it measures the *gap* rather than an
+isolated number. This is the corpus behind the published results;
+`scripts/prepare_edacc.py` builds the manifest.
+
 **[IndicVoices](https://ai4bharat.github.io/indicvoices/)**. AI4Bharat,
 spontaneous and conversational speech across many Indian languages, including
 English segments. Harder and more realistic than read prompts.

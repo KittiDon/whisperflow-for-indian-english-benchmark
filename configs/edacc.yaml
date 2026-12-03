@@ -1,0 +1,47 @@
+# Real Whisper results on EdAcc: Indian English against native US and
+# Southern British speakers recorded under the same conditions.
+#
+# Build the manifest first (downloads nothing itself; see the script docstring):
+#
+#   python scripts/prepare_edacc.py --parquet-dir /path/to/edacc/data --out data/edacc
+#   wieb run --config configs/edacc.yaml
+#
+# Uses the balanced subset: 250 utterances per accent group, spread evenly
+# across speakers. Results are in results/edacc/.
+
+manifest: ../data/edacc/manifest-balanced.jsonl
+output_dir: ../results/edacc
+
+models:
+  - engine: faster-whisper
+    model: tiny.en
+    device: cpu
+    options: { compute_type: int8 }
+  - engine: faster-whisper
+    model: base.en
+    device: cpu
+    options: { compute_type: int8 }
+  - engine: faster-whisper
+    model: small.en
+    device: cpu
+    options: { compute_type: int8 }
+  - engine: faster-whisper
+    model: large-v3-turbo
+    device: cpu
+    options: { compute_type: int8 }
+
+normalization:
+  lowercase: true
+  strip_punctuation: true
+  expand_contractions: true
+  expand_numbers: true
+  indian_scale: true
+  normalize_currency: true
+  unify_spelling: true
+  remove_fillers: true
+
+bootstrap:
+  enabled: true
+  iterations: 1000
+
+seed: 0
