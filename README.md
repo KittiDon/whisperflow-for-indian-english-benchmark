@@ -168,14 +168,68 @@ measure how much of a model's error rate is formatting rather than recognition.
 
 ## Results
 
-**No headline Whisper numbers are published here yet.** Populating them requires
-accent-labelled audio with clear redistribution terms, which is in progress. The
-harness, the scoring, and the reporting are complete and tested. What is missing
-is data, and saying so is better than filling the table with numbers from a
-corpus nobody can check.
+### Run 1: EdAcc, Indian English against native US and UK speakers (Dec 2026)
 
-If you run it on a corpus you can share, [open a PR](CONTRIBUTING.md) with your
-config and `results/` directory.
+[EdAcc](https://groups.inf.ed.ac.uk/edacc/) (University of Edinburgh, CC-BY-SA
+4.0) is conversational English recorded over Zoom, with every speaker's accent
+labelled by a linguist. It includes five Indian English speakers and native US
+and Southern British speakers recorded the same way. That allows a direct
+comparison under identical conditions, rather than an Indian-English number
+next to someone else's American benchmark.
+
+250 utterances per group, spread evenly across speakers, 3 to 30 s long, with
+cross-talk segments removed. Whisper runs on CPU through `faster-whisper`
+(int8, greedy decoding). Full tables: [`results/edacc/analysis.md`](results/edacc/analysis.md)
+(speaker-level) and [`results/edacc/report.md`](results/edacc/report.md) (standard report).
+
+| Model | Indian English | Native US + UK | Ratio (95% CI, by speaker) | Speed (RTF, 4-core CPU) |
+| --- | --- | --- | --- | --- |
+| `tiny.en` | 28.4% | 30.3% | 0.94x (0.66 – 1.24) | 0.10 |
+| `base.en` | 31.7% | 29.6% | 1.07x (0.69 – 1.46) | 0.15 |
+| `small.en` | **20.3%** | **19.5%** | 1.04x (0.82 – 1.28) | 0.36 |
+
+**What this shows**
+
+1. **On this corpus there is no measurable accent gap.** Every interval spans
+   1.0x. With five Indian speakers, a gap smaller than about 25% would not be
+   detectable here. EdAcc's five Indian speakers are fluent conversational
+   speakers in a corpus built in the UK, and only one has a first language
+   recorded (Hindi). This says little about the full range of speakers in India
+   or about accent by first language. That needs a corpus like Svarah, the next target.
+2. **Model size matters more than accent.** Going from `base.en` to `small.en`
+   cuts WER by about a third for every group.
+3. **`base.en` scores worse than `tiny.en` because of repetition loops.** On 5
+   of 250 Indian clips (2%), `base.en` got stuck repeating a phrase ("i am so
+   unsure i am so unsure ...") and added 307 words that were never said. Those
+   five clips raise its Indian-English WER from 22.8% to 31.7%. Loops are flagged
+   and counted separately in `analysis.md`. Any accent comparison that does not
+   check for them is partly measuring hallucination.
+4. **Sometimes the reference is wrong, not the model.** In clip
+   `edacc-test-EDACC-C36-A-00005-00577` the speaker talks about sweets at
+   festivals. All three models hear "it's **auspicious** in our culture", while
+   the corpus transcript reads "it is **the specials** in our culture". This is
+   most likely a transcriber unfamiliar with a common Indian English word, and it
+   is scored as Whisper's error. Human references carry their own accent bias.
+5. **Most remaining errors are deletions of disfluencies.** EdAcc transcripts are
+   verbatim ("so tha that is that is", "in in our case") and Whisper tidies
+   them up. For `small.en`, deletions outnumber substitutions in every group.
+6. **On conversational speech, normalization is mostly filler removal.** Full
+   normalization removes 1–2.5 points of WER. Measured stage by stage, filler
+   removal ("uh", "um") accounts for 0.9–2.0 points of that, number expansion
+   about 0.3–0.4, and the lakh/crore and rupee stages contribute **0.00** because
+   nobody in these conversations mentions money. Those stages exist for read,
+   financial and news speech, which is the case EdAcc doesn't test.
+
+Reproduce it:
+
+```bash
+python scripts/prepare_edacc.py --parquet-dir /path/to/edacc/data --out data/edacc
+wieb run --config configs/edacc.yaml
+python scripts/analyze_speakers.py results/edacc/run.json > results/edacc/analysis.md
+```
+
+If you run the benchmark on a corpus you can share, [open a PR](CONTRIBUTING.md)
+with your config and `results/` directory.
 
 ## Project layout
 
@@ -188,6 +242,9 @@ src/wieb/
   runner.py      Execution with per-utterance caching
   report.py      Markdown reporting
   cli.py         The `wieb` command
+scripts/
+  prepare_edacc.py      Build a manifest from the EdAcc corpus
+  analyze_speakers.py   Speaker-bootstrap accent gap, loop detection, per-speaker WER
 ```
 
 ## Development
@@ -218,3 +275,7 @@ welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [MIT](LICENSE). The licence covers this code only. Audio corpora carry their own
 terms, recorded per-clip in each manifest.
+
+The EdAcc transcripts in `data/edacc/` and the transcripts inside
+`results/edacc/run.json` come from EdAcc (Sanabria et al., ICASSP 2023) and stay
+under [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
