@@ -186,7 +186,8 @@ cross-talk segments removed. Whisper runs on CPU through `faster-whisper`
 | --- | --- | --- | --- | --- |
 | `tiny.en` | 28.4% | 30.3% | 0.94x (0.66 – 1.24) | 0.10 |
 | `base.en` | 31.7% | 29.6% | 1.07x (0.69 – 1.46) | 0.15 |
-| `small.en` | **20.3%** | **19.5%** | 1.04x (0.82 – 1.28) | 0.36 |
+| `small.en` | 20.3% | 19.5% | 1.04x (0.82 – 1.28) | 0.36 |
+| `large-v3-turbo` | **15.7%** | **16.9%** | 0.93x (0.71 – 1.19) | 1.14 |
 
 **What this shows**
 
@@ -197,7 +198,9 @@ cross-talk segments removed. Whisper runs on CPU through `faster-whisper`
    recorded (Hindi). This says little about the full range of speakers in India
    or about accent by first language. That needs a corpus like Svarah, the next target.
 2. **Model size matters more than accent.** Going from `base.en` to `small.en`
-   cuts WER by about a third for every group.
+   cuts WER by about a third for every group, and `large-v3-turbo` takes
+   another 3–5 points off, at roughly 3x the compute of `small.en` (RTF 1.14 vs
+   0.36 on CPU; on a GPU it runs far faster than real time).
 3. **`base.en` scores worse than `tiny.en` because of repetition loops.** On 5
    of 250 Indian clips (2%), `base.en` got stuck repeating a phrase ("i am so
    unsure i am so unsure ...") and added 307 words that were never said. Those
@@ -206,7 +209,7 @@ cross-talk segments removed. Whisper runs on CPU through `faster-whisper`
    check for them is partly measuring hallucination.
 4. **Sometimes the reference is wrong, not the model.** In clip
    `edacc-test-EDACC-C36-A-00005-00577` the speaker talks about sweets at
-   festivals. All three models hear "it's **auspicious** in our culture", while
+   festivals. All four models hear "it's **auspicious** in our culture", while
    the corpus transcript reads "it is **the specials** in our culture". This is
    most likely a transcriber unfamiliar with a common Indian English word, and it
    is scored as Whisper's error. Human references carry their own accent bias.
@@ -214,8 +217,8 @@ cross-talk segments removed. Whisper runs on CPU through `faster-whisper`
    verbatim ("so tha that is that is", "in in our case") and Whisper tidies
    them up. For `small.en`, deletions outnumber substitutions in every group.
 6. **On conversational speech, normalization is mostly filler removal.** Full
-   normalization removes 1–2.5 points of WER. Measured stage by stage, filler
-   removal ("uh", "um") accounts for 0.9–2.0 points of that, number expansion
+   normalization removes 1–2.8 points of WER. Measured stage by stage, filler
+   removal ("uh", "um") accounts for 0.9–2.1 points of that, number expansion
    about 0.3–0.4, and the lakh/crore and rupee stages contribute **0.00** because
    nobody in these conversations mentions money. Those stages exist for read,
    financial and news speech, which is the case EdAcc doesn't test.

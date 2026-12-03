@@ -1,6 +1,6 @@
 # Benchmark results
 
-- **Run:** 2026-12-03T20:45:26+00:00
+- **Run:** 2026-12-03T21:43:37+00:00
 - **Manifest:** `manifest-balanced.jsonl`
 - **Commit:** `e3b3388`
 - **Platform:** Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39
@@ -12,25 +12,26 @@ WER and CER are corpus-level: total errors divided by total reference tokens, no
 
 | Model | Utts | WER | 95% CI | CER | S / D / I | RTF |
 | --- | --- | --- | --- | --- | --- | --- |
+| `faster-whisper:large-v3-turbo` | 750 | 16.55% | 15.44% – 17.70% | 12.25% | 699 / 1252 / 231 | 1.14 |
 | `faster-whisper:small.en` | 750 | 19.74% | 18.46% – 21.00% | 14.58% | 937 / 1410 / 256 | 0.36 |
 | `faster-whisper:tiny.en` | 750 | 29.78% | 26.94% – 33.49% | 21.39% | 1897 / 1370 / 660 | 0.10 |
 | `faster-whisper:base.en` | 750 | 30.17% | 25.79% – 35.53% | 24.08% | 1470 / 1336 / 1172 | 0.15 |
 
 ## WER by accent
 
-| Accent | `faster-whisper:tiny.en` | `faster-whisper:base.en` | `faster-whisper:small.en` |
-| --- | --- | --- | --- |
-| indian_english | 28.42% | 31.67% | 20.27% |
-| southern_british | 33.31% | 31.76% | 19.13% |
-| us_english | 26.67% | 26.97% | 20.03% |
+| Accent | `faster-whisper:tiny.en` | `faster-whisper:base.en` | `faster-whisper:small.en` | `faster-whisper:large-v3-turbo` |
+| --- | --- | --- | --- | --- |
+| indian_english | 28.42% | 31.67% | 20.27% | 15.73% |
+| southern_british | 33.31% | 31.76% | 19.13% | 16.56% |
+| us_english | 26.67% | 26.97% | 20.03% | 17.23% |
 
 ## WER by region
 
-| Region | `faster-whisper:tiny.en` | `faster-whisper:base.en` | `faster-whisper:small.en` |
-| --- | --- | --- | --- |
-| india | 28.42% | 31.67% | 20.27% |
-| uk | 33.31% | 31.76% | 19.13% |
-| usa | 26.67% | 26.97% | 20.03% |
+| Region | `faster-whisper:tiny.en` | `faster-whisper:base.en` | `faster-whisper:small.en` | `faster-whisper:large-v3-turbo` |
+| --- | --- | --- | --- | --- |
+| india | 28.42% | 31.67% | 20.27% | 15.73% |
+| uk | 33.31% | 31.76% | 19.13% | 16.56% |
+| usa | 26.67% | 26.97% | 20.03% | 17.23% |
 
 ## Hardest utterances
 

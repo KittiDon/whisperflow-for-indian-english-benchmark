@@ -11,6 +11,7 @@ How many times higher Whisper's WER is on Indian English than on native US + Sou
 | `faster-whisper:tiny.en` | 28.4% | 30.3% | **0.94x** | 0.66x – 1.24x | 27.6% vs 31.1% (0.89x) |
 | `faster-whisper:base.en` | 31.7% | 29.6% | **1.07x** | 0.69x – 1.46x | 30.0% vs 31.4% (0.96x) |
 | `faster-whisper:small.en` | 20.3% | 19.5% | **1.04x** | 0.82x – 1.28x | 20.3% vs 21.3% (0.95x) |
+| `faster-whisper:large-v3-turbo` | 15.7% | 16.9% | **0.93x** | 0.71x – 1.19x | 15.9% vs 18.0% (0.88x) |
 
 ## By accent group
 
@@ -25,6 +26,9 @@ How many times higher Whisper's WER is on Indian English than on native US + Sou
 | `faster-whisper:small.en` | indian_english | 5 | 250 | 20.3% | 20.3% | 16.3% – 23.0% | 260 / 403 / 78 |
 | `faster-whisper:small.en` | us_english | 7 | 250 | 20.0% | 22.3% | 16.7% – 23.6% | 283 / 493 / 89 |
 | `faster-whisper:small.en` | southern_british | 9 | 250 | 19.1% | 20.5% | 15.2% – 24.5% | 394 / 514 / 89 |
+| `faster-whisper:large-v3-turbo` | indian_english | 5 | 250 | 15.7% | 15.9% | 12.3% – 19.2% | 203 / 304 / 68 |
+| `faster-whisper:large-v3-turbo` | us_english | 7 | 250 | 17.2% | 18.6% | 14.2% – 20.5% | 205 / 467 / 72 |
+| `faster-whisper:large-v3-turbo` | southern_british | 9 | 250 | 16.6% | 17.6% | 13.6% – 20.5% | 291 / 481 / 91 |
 
 ## How much of the naive WER is formatting
 
@@ -41,6 +45,9 @@ How many times higher Whisper's WER is on Indian English than on native US + Sou
 | `faster-whisper:small.en` | indian_english | 22.8% | 20.3% | 2.5% |
 | `faster-whisper:small.en` | us_english | 22.3% | 20.0% | 2.2% |
 | `faster-whisper:small.en` | southern_british | 20.8% | 19.1% | 1.7% |
+| `faster-whisper:large-v3-turbo` | indian_english | 18.5% | 15.7% | 2.8% |
+| `faster-whisper:large-v3-turbo` | us_english | 19.3% | 17.2% | 2.1% |
+| `faster-whisper:large-v3-turbo` | southern_british | 18.3% | 16.6% | 1.7% |
 
 ## Repetition loops
 
@@ -57,6 +64,9 @@ Whisper sometimes gets stuck repeating a phrase ("thank you thank you thank you.
 | `faster-whisper:small.en` | indian_english | 0 / 250 | 0 | 20.3% | 20.3% |
 | `faster-whisper:small.en` | us_english | 0 / 250 | 0 | 20.0% | 20.0% |
 | `faster-whisper:small.en` | southern_british | 0 / 250 | 0 | 19.1% | 19.1% |
+| `faster-whisper:large-v3-turbo` | indian_english | 0 / 250 | 0 | 15.7% | 15.7% |
+| `faster-whisper:large-v3-turbo` | us_english | 0 / 250 | 0 | 17.2% | 17.2% |
+| `faster-whisper:large-v3-turbo` | southern_british | 1 / 250 | 10 | 16.6% | 16.3% |
 
 ## Per speaker
 
@@ -125,3 +135,24 @@ Whisper sometimes gets stuck repeating a phrase ("thank you thank you thank you.
 | `faster-whisper:small.en` | southern_british | EDACC-C33-A | 733 | 21.7% |
 | `faster-whisper:small.en` | southern_british | EDACC-C41-B | 425 | 38.8% |
 | `faster-whisper:small.en` | southern_british | EDACC-C42-B | 505 | 9.9% |
+| `faster-whisper:large-v3-turbo` | indian_english | EDACC-C05-B | 1084 | 18.4% |
+| `faster-whisper:large-v3-turbo` | indian_english | EDACC-C09-A | 627 | 20.6% |
+| `faster-whisper:large-v3-turbo` | indian_english | EDACC-C09-B | 969 | 13.8% |
+| `faster-whisper:large-v3-turbo` | indian_english | EDACC-C34-A | 132 | 15.9% |
+| `faster-whisper:large-v3-turbo` | indian_english | EDACC-C36-A | 844 | 10.9% |
+| `faster-whisper:large-v3-turbo` | us_english | EDACC-C06-B | 746 | 22.4% |
+| `faster-whisper:large-v3-turbo` | us_english | EDACC-C07-A | 1003 | 15.9% |
+| `faster-whisper:large-v3-turbo` | us_english | EDACC-C14-A | 769 | 12.2% |
+| `faster-whisper:large-v3-turbo` | us_english | EDACC-C19-B | 259 | 15.1% |
+| `faster-whisper:large-v3-turbo` | us_english | EDACC-C34-B | 22 | 27.3% |
+| `faster-whisper:large-v3-turbo` | us_english | EDACC-C63-B | 821 | 14.9% |
+| `faster-whisper:large-v3-turbo` | us_english | EDACC-C64-A | 699 | 22.5% |
+| `faster-whisper:large-v3-turbo` | southern_british | EDACC-C03-B | 583 | 13.0% |
+| `faster-whisper:large-v3-turbo` | southern_british | EDACC-C06-A | 650 | 17.1% |
+| `faster-whisper:large-v3-turbo` | southern_british | EDACC-C11-B | 799 | 14.8% |
+| `faster-whisper:large-v3-turbo` | southern_british | EDACC-C17-B | 832 | 11.4% |
+| `faster-whisper:large-v3-turbo` | southern_british | EDACC-C32-A | 367 | 16.3% |
+| `faster-whisper:large-v3-turbo` | southern_british | EDACC-C32-B | 317 | 28.1% |
+| `faster-whisper:large-v3-turbo` | southern_british | EDACC-C33-A | 733 | 19.2% |
+| `faster-whisper:large-v3-turbo` | southern_british | EDACC-C41-B | 425 | 28.0% |
+| `faster-whisper:large-v3-turbo` | southern_british | EDACC-C42-B | 505 | 10.7% |
